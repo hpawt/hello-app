@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello! — Modern Interactive Experience</title>
+    <meta name="description" content="An ultra-modern, interactive 'Hello!' web application featuring liquid dynamic canvas particles, multilingual greetings, ambient synthesis, and custom themes.">
+    <meta name="theme-color" content="#0d0e15">
+
+    <!-- Open Graph / Social Media -->
+    <meta property="og:title" content="Hello! — Modern Interactive Experience">
+    <meta property="og:description" content="Experience 'Hello!' like never before with dynamic particle visualizer, multi-language greetings, code snippets, and custom ambient sounds.">
+    <meta property="og:type" content="website">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800;900&family=Plus+Jakarta+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="cyber">
+    <!-- Interactive Canvas Background -->
+    <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+    <!-- Top Navigation / Controls Bar -->
+    <header class="app-header">
+        <div class="brand">
+            <span class="brand-dot"></span>
+            <span class="brand-text">Hello.app</span>
+        </div>
+        <div class="header-actions">
+            <!-- Time Badge -->
+            <div class="time-badge" id="live-clock">
+                <span class="clock-icon">🌐</span>
+                <span id="time-text">00:00:00 UTC</span>
+            </div>
+            
+            <!-- Sound Toggle -->
+            <button id="sound-btn" class="icon-btn" aria-label="Toggle UI Audio Sounds" title="Toggle Sound Feedback">
+                <span class="sound-icon">🔇</span>
+            </button>
+
+            <!-- Theme Selector Dropdown -->
+            <div class="theme-picker">
+                <button id="theme-btn" class="theme-trigger-btn" aria-label="Select Theme">
+                    <span class="theme-swatch"></span>
+                    <span class="theme-name">Cyber Neon</span>
+                    <span class="chevron">▾</span>
+                </button>
+                <div class="theme-dropdown" id="theme-dropdown" hidden>
+                    <button data-set-theme="cyber" class="theme-option active">
+                        <span class="swatch cyber"></span> Cyber Neon
+                    </button>
+                    <button data-set-theme="aurora" class="theme-option">
+                        <span class="swatch aurora"></span> Aurora Emerald
+                    </button>
+                    <button data-set-theme="sunset" class="theme-option">
+                        <span class="swatch sunset"></span> Sunset Glow
+                    </button>
+                    <button data-set-theme="solar" class="theme-option">
+                        <span class="swatch solar"></span> Solar Gold
+                    </button>
+                    <button data-set-theme="cosmic" class="theme-option">
+                        <span class="swatch cosmic"></span> Deep Cosmic
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-container">
+        <!-- Hero Section -->
+        <section class="hero-card" id="hero-card">
+            <div class="card-glow"></div>
+            
+            <div class="greeting-badge">
+                <span class="ping-dot"></span>
+                <span id="greeting-lang-tag">English • Welcome</span>
+            </div>
+
+            <div class="headline-wrapper">
+                <h1 id="main-greeting" class="main-title gradient-text">Hello!</h1>
+                <p id="sub-greeting" class="sub-title">Connecting minds around the world with elegance and positivity.</p>
+            </div>
+
+            <!-- Language Quick Selector Pills -->
+            <div class="lang-pills-container" id="lang-pills" role="tablist" aria-label="Greeting Languages">
+                <!-- JavaScript populates pills here -->
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-bar">
+                <button id="speak-btn" class="primary-btn">
+                    <span class="btn-icon">🔊</span>
+                    <span>Listen Greeting</span>
+                </button>
+
+                <button id="copy-btn" class="secondary-btn">
+                    <span class="btn-icon">📋</span>
+                    <span id="copy-text">Copy Greeting</span>
+                </button>
+
+                <button id="burst-btn" class="secondary-btn glow-btn">
+                    <span class="btn-icon">✨</span>
+                    <span>Particle Burst</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Code Showcase Section -->
+        <section class="code-section">
+            <div class="code-card">
+                <div class="code-header">
+                    <div class="window-dots">
+                        <span class="dot red"></span>
+                        <span class="dot yellow"></span>
+                        <span class="dot green"></span>
+                    </div>
+                    <span class="code-title">Say Hello in Code</span>
+                    <div class="lang-selector-tabs" id="code-tabs">
+                        <button data-lang="js" class="tab-btn active">JavaScript</button>
+                        <button data-lang="python" class="tab-btn">Python</button>
+                        <button data-lang="rust" class="tab-btn">Rust</button>
+                        <button data-lang="html" class="tab-btn">HTML</button>
+                        <button data-lang="cpp" class="tab-btn">C++</button>
+                    </div>
+                </div>
+                <div class="code-body">
+                    <pre><code id="code-display">console.log("Hello, World! 👋");</code></pre>
+                    <button id="copy-code-btn" class="code-copy-btn" title="Copy code snippet">
+                        <span>Copy Code</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+        <p>Built with ❤️ • Deployed live via GitHub Pages</p>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden>
+        <span id="toast-message">Copied to clipboard!</span>
+    </div>
+
+    <!-- Script -->
+    <script src="script.js"></script>
+</body>
+</html>
